@@ -1,5 +1,6 @@
 import os
 import secrets
+import threading
 from datetime import datetime, timezone
 from decimal import Decimal
 
@@ -120,6 +121,19 @@ def create_app() -> Flask:
     db.init_app(app)
     login_manager.init_app(app)
     setup_admin(app)
+
+    init_lock = threading.Lock()
+    db_state = {"initialized": False}
+
+    @app.before_request
+    def ensure_db_initialized():
+        if db_state["initialized"] or request.endpoint == "static":
+            return
+        with init_lock:
+            if not db_state["initialized"]:
+                db.create_all()
+                seed_database()
+                db_state["initialized"] = True
 
     @app.cli.command("init-db")
     def init_db_command():
