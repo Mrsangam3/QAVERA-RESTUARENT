@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Sign In · QAVÉRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #fff8ef;
+      color: #101d35;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #e9dfd2;
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 36px rgba(16, 29, 53, 0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      color: #65635f;
+      letter-spacing: 0.6px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #86502b;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #65635f;
+      margin-bottom: 24px;
+    }
+
+    .alert {
+      background: #fdeeed;
+      color: #9b482f;
+      border: 1px solid #f5c6bc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #101d35;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d8cebf;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fffdf9;
+      color: #101d35;
+    }
+
+    .field input:focus {
+      outline: 2px solid #c47a45;
+      border-color: #c47a45;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #101d35;
+      color: #fff8ef;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn:hover {
+      background: #1a2d4f;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: #65635f;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: #101d35;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='images/q-spoon-monogram.png') }}" alt="QAVÉRA" />
+      <div>
+        <div class="brand-name">QAVÉRA</div>
+        <div class="brand-sub">ADMIN DASHBOARD</div>
+      </div>
+    </div>
+    <p class="eyebrow">RESTAURANT MANAGEMENT</p>
+    <h1>Welcome back.</h1>
+    <p class="subtitle">Sign in to manage dishes, prices, orders, reviews, and opening hours.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required autocomplete="username" placeholder="admin" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password"
+          placeholder="Admin@123" />
+      </div>
+      <button class="btn" type="submit">Sign In →</button>
+    </form>
+
+    <a class="back-link" href="{{ url_for('home') }}">← Return to QAVÉRA website</a>
+  </div>
+</body>
+
+</html>

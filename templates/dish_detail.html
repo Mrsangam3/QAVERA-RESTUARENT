@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dish.name }} · QAVÉRA{% endblock %}
+
+{% block content %}
+  <!-- Dish Details Section -->
+  <section class="dish-detail-section">
+    <div class="container dish-detail-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ url_for('menu') }}">Menu</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('menu') }}#{{ dish.category.slug }}">{{ dish.category.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ dish.name }}</span>
+      </nav>
+
+      <div class="dish-overview-grid">
+        <div class="dish-gallery">
+          <div class="dish-detail-photo">
+            <img src="{{ dish.image_url }}" alt="{{ dish.name }}" />
+          </div>
+          <p class="dish-detail-caption">{{ dish.detail_caption }}</p>
+        </div>
+
+        <div class="dish-order-panel">
+          <p class="detail-eyebrow {% if dish.diet_type == 'VEG' %}is-veg{% else %}is-nonveg{% endif %}">
+            {% if dish.diet_type == 'VEG' %}● VEG{% else %}▲ NON-VEG{% endif %}  /  {{ dish.category.name|upper }}
+          </p>
+
+          <h1 class="detail-title">{{ dish.name }}</h1>
+
+          <p class="detail-description">{{ dish.full_description }}</p>
+
+          <div class="detail-price-row">
+            <span class="detail-price">{{ dish.formatted_price }}</span>
+            <span class="detail-price-note">Freshly prepared · Taxes inclusive</span>
+          </div>
+
+          <div class="detail-qty-block">
+            <label class="detail-qty-label" for="detail-qty-value">Quantity</label>
+            <div class="detail-order-controls">
+              <div class="qty-selector" role="group" aria-label="Quantity selector">
+                <button type="button" class="qty-btn js-qty-minus" aria-label="Decrease quantity">−</button>
+                <span class="qty-value" id="detail-qty-value" data-qty="1">1</span>
+                <button type="button" class="qty-btn js-qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+              <button
+                type="button"
+                class="btn-detail-add js-detail-add-to-cart"
+                data-dish-id="{{ dish.id }}"
+                data-dish-name="{{ dish.name }}"
+              >
+                Add to Cart  +
+              </button>
+            </div>
+          </div>
+
+          <div class="ingredient-guidance">
+            <p class="guidance-title">Made with care. Enjoyed together.</p>
+            <p class="guidance-copy">Please ask our team about ingredients and allergens before ordering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Dishes Section -->
+  <section class="related-dishes-section">
+    <div class="container section-stack">
+      <div class="section-heading">
+        <p class="eyebrow">MORE TO LOVE</p>
+        <h2 class="related-title">Your next favourite awaits.</h2>
+      </div>
+
+      <div class="dishes-grid">
+        {% set use_popular_image = false %}
+        {% for dish in related_dishes %}
+          {% include "partials/dish_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

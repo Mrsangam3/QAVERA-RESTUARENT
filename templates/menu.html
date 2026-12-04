@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Menu · QAVÉRA{% endblock %}
+
+{% block content %}
+  <!-- Menu Introduction -->
+  <section class="menu-intro-section">
+    <div class="container menu-intro-inner">
+      <p class="eyebrow hero-eyebrow">SOMETHING FOR EVERY CRAVING</p>
+      <h1 class="menu-page-title">Your favourites, freshly made.</h1>
+      <p class="menu-page-subtitle">
+        From the first dosa of the day to that last spoonful of biryani.
+      </p>
+
+      <div class="menu-controls">
+        <div class="category-pills" role="tablist" aria-label="Menu categories">
+          {% for category in categories %}
+          <a
+            href="#{{ category.slug }}"
+            class="category-pill js-category-pill {% if (selected_category == category.slug) or (not selected_category and loop.first) %}is-active{% endif %}"
+            data-target="{{ category.slug }}"
+          >
+            {{ category.name }}
+          </a>
+          {% endfor %}
+        </div>
+
+        <div class="diet-legend-bar">
+          <div class="diet-filters" aria-label="Dietary filter">
+            <button type="button" class="diet-filter-btn is-active js-diet-filter" data-diet="ALL">All</button>
+            <button type="button" class="diet-filter-btn js-diet-filter" data-diet="VEG">
+              <span class="legend-veg">●</span> Veg
+            </button>
+            <button type="button" class="diet-filter-btn js-diet-filter" data-diet="NON-VEG">
+              <span class="legend-nonveg">▲</span> Non-veg
+            </button>
+          </div>
+          <span class="menu-legend-note">●  Veg &nbsp;&nbsp; ▲  Non-veg &nbsp;&nbsp; • &nbsp;&nbsp; Freshly prepared to order.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Sections -->
+  {% set use_popular_image = false %}
+  {% for section in category_sections %}
+  <section class="menu-category-section" id="{{ section.category.slug }}">
+    <div class="container menu-category-inner">
+      <div class="menu-category-heading">
+        <h2 class="menu-category-title">{{ section.category.menu_title }}</h2>
+        <p class="menu-category-subtitle">{{ section.category.menu_subtitle }}</p>
+      </div>
+
+      <div class="dishes-grid">
+        {% for dish in section.dishes %}
+          {% include "partials/dish_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<div class="container-fluid py-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1" style="color:#101d35; font-weight:700;">QAVÉRA Restaurant Dashboard</h2>
+      <p class="text-muted mb-0">Manage your menu items, INR pricing, customer orders, reviews, and opening hours.</p>
+    </div>
+    <div class="mt-2 mt-md-0">
+      <a href="{{ url_for('home') }}" target="_blank" class="btn btn-outline-dark btn-sm mr-2">View Website ↗</a>
+      <a href="{{ url_for('admin_logout') }}" class="btn btn-dark btn-sm">Sign Out</a>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card border-0 shadow-sm h-100" style="background:#fff8ef; border-left:4px solid #101d35 !important;">
+        <div class="card-body">
+          <div class="text-uppercase small text-muted font-weight-bold">Menu Dishes</div>
+          <div class="h2 mt-2 mb-1" style="color:#101d35;">{{ available_dishes }} / {{ total_dishes }}</div>
+          <div class="small text-muted">Available across {{ total_categories }} categories</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card border-0 shadow-sm h-100" style="background:#fff8ef; border-left:4px solid #86502b !important;">
+        <div class="card-body">
+          <div class="text-uppercase small text-muted font-weight-bold">Active Orders</div>
+          <div class="h2 mt-2 mb-1" style="color:#86502b;">{{ pending_orders }}</div>
+          <div class="small text-muted">{{ total_orders }} total orders recorded</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card border-0 shadow-sm h-100" style="background:#fff8ef; border-left:4px solid #347447 !important;">
+        <div class="card-body">
+          <div class="text-uppercase small text-muted font-weight-bold">Order Revenue</div>
+          <div class="h2 mt-2 mb-1" style="color:#347447;">₹ {{ "%.0f"|format(total_revenue) }}</div>
+          <div class="small text-muted">Excluding cancelled orders</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card border-0 shadow-sm h-100" style="background:#fff8ef; border-left:4px solid #c47a45 !important;">
+        <div class="card-body">
+          <div class="text-uppercase small text-muted font-weight-bold">Published Reviews</div>
+          <div class="h2 mt-2 mb-1" style="color:#101d35;">{{ published_reviews }}</div>
+          <div class="small text-muted">Shown on homepage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0" style="color:#101d35;">Recent Customer Orders</h5>
+      <a href="{{ url_for('order.index_view') }}" class="btn btn-sm btn-outline-primary">Manage All Orders</a>
+    </div>
+    <div class="card-body p-0">
+      {% if recent_orders %}
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="thead-light">
+            <tr>
+              <th>Order Code</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Placed At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr>
+              <td><strong>{{ order.order_code }}</strong></td>
+              <td>{{ order.customer_name }}</td>
+              <td>{{ order.customer_phone }}</td>
+              <td>{{ order.order_type }}</td>
+              <td><span class="badge badge-secondary">{{ order.status }}</span></td>
+              <td><strong>₹ {{ "%.0f"|format(order.total_amount) }}</strong></td>
+              <td>{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="p-4 text-center text-muted">
+        No customer orders yet. Orders placed via the website cart will appear here.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <a href="{{ url_for('dish.index_view') }}" class="card border shadow-sm text-decoration-none text-dark h-100">
+        <div class="card-body">
+          <h6 class="font-weight-bold">Edit Dishes &amp; Prices →</h6>
+          <p class="small text-muted mb-0">Update dish descriptions, VEG/NON-VEG tags, pricing, or availability.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4 mb-3">
+      <a href="{{ url_for('sitesettings.index_view') }}" class="card border shadow-sm text-decoration-none text-dark h-100">
+        <div class="card-body">
+          <h6 class="font-weight-bold">Opening Hours &amp; Contact →</h6>
+          <p class="small text-muted mb-0">Update tiffin/evening service hours, address, phone, email, and social links.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4 mb-3">
+      <a href="{{ url_for('review.index_view') }}" class="card border shadow-sm text-decoration-none text-dark h-100">
+        <div class="card-body">
+          <h6 class="font-weight-bold">Customer Reviews →</h6>
+          <p class="small text-muted mb-0">Curate guest quotes and ratings displayed in the homepage review grid.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

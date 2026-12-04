@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}QAVÉRA — Good Food. Great Mood.{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">YOUR EVERYDAY FOOD, MADE WITH HEART</p>
+        <h1 class="hero-title">
+          Good Food.<br />
+          Great Mood.
+        </h1>
+        <p class="hero-subtitle">
+          Fresh Tiffins in the Morning. Delicious Fast Food &amp; Biryani All Day.
+        </p>
+
+        <div class="hero-actions">
+          <a href="{{ url_for('menu') }}" class="btn-primary">Explore Menu</a>
+          <button type="button" class="btn-outline js-open-cart">Order Now  ↗</button>
+        </div>
+
+        <div class="hero-promise">
+          <span class="promise-dot" aria-hidden="true">●</span>
+          <span class="promise-text">Freshly made. Fairly priced. Always satisfying.</span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-image-frame">
+          <img
+            src="{{ url_for('static', filename='images/hero-masala-dosa.png') }}"
+            alt="Crisp masala dosa, idli, sambar and chutneys at QAVÉRA"
+          />
+        </div>
+        <div class="hero-caption-row">
+          <span class="hero-caption-left">A little comfort. A lot of flavour.</span>
+          <span class="hero-caption-right">Eat • Enjoy • Repeat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Categories Section -->
+  <section class="categories-section">
+    <div class="container section-stack">
+      <div class="section-heading">
+        <p class="eyebrow">FROM BREAKFAST TO BIRYANI</p>
+        <h2 class="section-title">Good food, all day long.</h2>
+        <p class="section-subtitle">Whatever the time, there’s a favourite waiting for you.</p>
+      </div>
+
+      <div class="categories-grid">
+        {% for category in categories %}
+        <a href="{{ url_for('menu') }}#{{ category.slug }}" class="category-card">
+          <div class="category-photo">
+            <img src="{{ category.image_url }}" alt="{{ category.name }}" loading="lazy" />
+          </div>
+          <div class="category-body">
+            <span class="category-eyebrow">{{ category.eyebrow }}</span>
+            <div class="category-title-row">
+              <h3 class="category-title">{{ category.name }}</h3>
+              <span class="category-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="category-tagline">{{ category.tagline }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Dishes Section -->
+  <section class="popular-section">
+    <div class="container section-stack">
+      <div class="section-heading">
+        <p class="eyebrow">THE EVERYDAY FAVOURITES</p>
+        <h2 class="section-title">Come hungry. Leave happy.</h2>
+        <p class="section-subtitle">Meet a few dishes you’ll want to come back for.</p>
+      </div>
+
+      <div class="dishes-grid">
+        {% set use_popular_image = true %}
+        {% for dish in popular_dishes %}
+          {% include "partials/dish_card.html" %}
+        {% endfor %}
+      </div>
+
+      <div class="full-menu-link-wrap">
+        <a href="{{ url_for('menu') }}" class="full-menu-link">Explore the full menu  →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Qavéra Section -->
+  <section class="promises-section" id="our-story">
+    <div class="container promises-grid">
+      <div class="promise-item">
+        <span class="promise-num">01</span>
+        <h3 class="promise-title">Fresh by habit.</h3>
+        <p class="promise-desc">Prepared with care, made to brighten your everyday.</p>
+      </div>
+      <div class="promise-item">
+        <span class="promise-num">02</span>
+        <h3 class="promise-title">Everyone’s welcome.</h3>
+        <p class="promise-desc">A quick breakfast, a family meal or a catch-up with friends.</p>
+      </div>
+      <div class="promise-item">
+        <span class="promise-num">03</span>
+        <h3 class="promise-title">Comfort comes first.</h3>
+        <p class="promise-desc">Honest food, generous flavours and a familiar feeling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section">
+    <div class="container section-stack">
+      <div class="section-heading">
+        <p class="eyebrow">AROUND OUR TABLE</p>
+        <h2 class="section-title">Good food brings people back.</h2>
+        <p class="section-subtitle">Warm words from guests who make QAVÉRA part of their day.</p>
+      </div>
+
+      <div class="reviews-grid">
+        {% for review in reviews %}
+        <article class="review-card">
+          <div class="review-stars" aria-label="{{ review.rating }} out of 5 stars">
+            {{ '★' * review.rating }}
+          </div>
+          <p class="review-quote">{{ review.quote }}</p>
+          <p class="review-author">{{ review.author_label }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Us Section -->
+  <section class="visit-section" id="visit-us">
+    <div class="container visit-grid">
+      <div class="visit-copy">
+        <p class="eyebrow">YOUR NEIGHBOURHOOD TABLE</p>
+        <h2 class="visit-title">
+          There’s always room<br />
+          for good food.
+        </h2>
+        <p class="visit-desc">
+          Drop in for breakfast, make it a lunch break, or bring your evening cravings. We’d love to welcome you.
+        </p>
+        <a href="#contact-footer" class="visit-find-link">Find us  →</a>
+      </div>
+
+      <div class="hours-card">
+        <h3 class="hours-title">Opening hours</h3>
+        <div class="hours-row">
+          <span class="hours-label">Morning tiffins</span>
+          <span class="hours-value">{{ site_settings.morning_hours if site_settings else '7:00 AM – 11:30 AM' }}</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-label">Afternoon &amp; evening</span>
+          <span class="hours-value">{{ site_settings.afternoon_evening_hours if site_settings else '12:00 PM – 10:30 PM' }}</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-label">Weekly opening days</span>
+          <span class="hours-value">{{ site_settings.weekly_days if site_settings else 'Monday – Sunday' }}</span>
+        </div>
+        <p class="hours-note">
+          {{ site_settings.hours_note if site_settings else 'Fresh tiffins served all morning; fast food & biryani through evening.' }}
+        </p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

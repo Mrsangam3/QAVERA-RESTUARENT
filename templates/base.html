@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}QAVÉRA — Tiffins • Fast Food • Biryani{% endblock %}</title>
+  <meta name="description"
+    content="Fresh Tiffins in the Morning. Delicious Fast Food & Biryani All Day. Good Food. Great Mood." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+
+<body>
+  <div class="page-shell">
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="{{ url_for('home') }}" class="brand-link" aria-label="QAVÉRA Home">
+          <img src="{{ url_for('static', filename='images/q-spoon-monogram.png') }}" alt="QAVÉRA monogram"
+            class="brand-monogram" />
+          <div class="brand-wordmark">
+            <span class="brand-name">QAVÉRA</span>
+            <span class="brand-tagline">TIFFINS • FAST FOOD • BIRYANI</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}is-active{% endif %}">Home</a>
+          <a href="{{ url_for('menu') }}" class="nav-link {% if active_page == 'menu' %}is-active{% endif %}">Menu</a>
+          <a href="{{ url_for('home') }}#our-story" class="nav-link">Our story</a>
+          <a href="{{ url_for('home') }}#visit-us" class="nav-link">Visit us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-order-nav js-open-cart" aria-label="Open order cart">
+            <span>Order Now</span>
+            <span class="arrow-icon" aria-hidden="true">↗</span>
+            <span class="cart-pill-count js-cart-count {% if cart_count == 0 %}is-hidden{% endif %}">{{ cart_count
+              }}</span>
+          </button>
+
+          <button type="button" class="mobile-menu-toggle js-mobile-menu-toggle" aria-expanded="false"
+            aria-controls="mobile-nav-drawer">
+            <span>Menu</span>
+            <span class="cart-pill-count-mobile js-cart-count {% if cart_count == 0 %}is-hidden{% endif %}">{{
+              cart_count }}</span>
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+        <div class="container mobile-nav-list">
+          <a href="{{ url_for('home') }}"
+            class="mobile-nav-item {% if active_page == 'home' %}is-active{% endif %}">Home</a>
+          <a href="{{ url_for('menu') }}"
+            class="mobile-nav-item {% if active_page == 'menu' %}is-active{% endif %}">Menu</a>
+          <a href="{{ url_for('home') }}#our-story" class="mobile-nav-item js-close-mobile-nav">Our story</a>
+          <a href="{{ url_for('home') }}#visit-us" class="mobile-nav-item js-close-mobile-nav">Visit us</a>
+          <button type="button" class="btn-primary mobile-cart-btn js-open-cart js-close-mobile-nav">
+            Order Now ↗ (<span class="js-cart-count">{{ cart_count }}</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="contact-footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-wordmark">QAVÉRA</div>
+            <div class="footer-subline">TIFFINS • FAST FOOD • BIRYANI</div>
+            <div class="footer-motto">Eat • Enjoy • Repeat</div>
+            <p class="footer-desc">
+              Your everyday stop for warm welcomes<br />
+              and food that feels good.
+            </p>
+          </div>
+
+          <div class="footer-nav-columns">
+            <div class="footer-col">
+              <div class="footer-col-title">Explore</div>
+              <a href="{{ url_for('home') }}" class="footer-link">Home</a>
+              <a href="{{ url_for('menu') }}" class="footer-link">Our menu</a>
+              <a href="{{ url_for('home') }}#visit-us" class="footer-link">Visit us</a>
+            </div>
+            <div class="footer-col">
+              <div class="footer-col-title">Say hello</div>
+              <a href="{{ site_settings.instagram_url if site_settings else 'https://instagram.com' }}" target="_blank"
+                rel="noopener noreferrer" class="footer-link">Instagram ↗</a>
+              <a href="{{ site_settings.facebook_url if site_settings else 'https://facebook.com' }}" target="_blank"
+                rel="noopener noreferrer" class="footer-link">Facebook ↗</a>
+              <a href="{{ url_for('admin.index') }}" class="footer-admin-note">Admin Portal</a>
+            </div>
+          </div>
+
+          <div class="footer-contact">
+            <div class="footer-col-title">Come on over</div>
+            <p class="footer-contact-text">
+              {{ site_settings.address_line1 if site_settings else '1-10, Hi-Tech City, Gachibowli' }}<br />
+              {{ site_settings.address_line2 if site_settings else 'Hyderabad, Telangana – 500032' }}
+            </p>
+            <a href="tel:{{ site_settings.phone if site_settings else '+918041237891' }}" class="footer-link">
+              {{ site_settings.phone if site_settings else '+91 80 4123 7890' }}
+            </a>
+            <a href="mailto:{{ site_settings.email if site_settings else 'hello@qavera.in' }}" class="footer-link">
+              {{ site_settings.email if site_settings else 'hello@qavera.in' }}
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <span>© QAVÉRA. All rights reserved.</span>
+          <span>Good food. Great mood. Every day.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Cart & Order Drawer -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-drawer-title">
+    <div class="cart-drawer-header">
+      <div>
+        <span class="eyebrow">YOUR QAVÉRA ORDER</span>
+        <h2 id="cart-drawer-title" class="cart-drawer-title">Your Tray</h2>
+      </div>
+      <button type="button" class="cart-close-btn js-close-cart" aria-label="Close order drawer">✕</button>
+    </div>
+
+    <div class="cart-drawer-body" id="cart-drawer-body">
+      <div class="cart-empty" id="cart-empty-state">
+        <p class="cart-empty-title">Your tray is waiting.</p>
+        <p class="cart-empty-copy">Explore our morning tiffins, fast food favourites, and slow-cooked biryanis to start
+          your order.</p>
+        <a href="{{ url_for('menu') }}" class="btn-primary js-close-cart">Browse Menu</a>
+      </div>
+
+      <div class="cart-items-list" id="cart-items-list"></div>
+
+      <div class="cart-order-success" id="cart-order-success" hidden>
+        <div class="success-badge">ORDER RECEIVED</div>
+        <h3 class="success-title">Thank you for ordering with QAVÉRA!</h3>
+        <p class="success-copy">Your order <strong id="success-order-code"></strong> has been sent to our kitchen.</p>
+        <p class="success-total">Total: <strong id="success-order-total"></strong></p>
+        <button type="button" class="btn-primary js-close-cart">Done</button>
+      </div>
+    </div>
+
+    <form class="cart-checkout-footer" id="cart-checkout-form" hidden>
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal-value">₹ 0</strong>
+      </div>
+
+      <div class="checkout-fields">
+        <input type="text" name="customer_name" id="checkout-name" class="checkout-input" placeholder="Your name *"
+          required />
+        <input type="tel" name="customer_phone" id="checkout-phone" class="checkout-input" placeholder="Phone number *"
+          required />
+        <select name="order_type" id="checkout-order-type" class="checkout-input">
+          <option value="Takeaway">Takeaway</option>
+          <option value="Dine-in">Dine-in</option>
+          <option value="Delivery">Local Delivery</option>
+        </select>
+        <input type="text" name="delivery_address" id="checkout-address" class="checkout-input"
+          placeholder="Delivery address" hidden />
+        <input type="text" name="notes" id="checkout-notes" class="checkout-input"
+          placeholder="Cooking instructions (optional)" />
+      </div>
+
+      <p class="checkout-error" id="checkout-error" hidden></p>
+
+      <button type="submit" class="btn-primary checkout-submit-btn" id="checkout-submit-btn">
+        Place Order ↗
+      </button>
+    </form>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

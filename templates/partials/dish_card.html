@@ -1,0 +1,37 @@
+<article class="dish-card" data-diet="{{ dish.diet_type }}">
+  <a href="{{ url_for('dish_detail', slug=dish.slug) }}" class="dish-card-photo-link">
+    <div class="dish-card-photo">
+      <img
+        src="{{ dish.popular_image_url if use_popular_image and dish.popular_image_url else dish.image_url }}"
+        alt="{{ dish.name }}"
+        loading="lazy"
+      />
+    </div>
+  </a>
+  <div class="dish-card-body">
+    <div class="dish-card-meta">
+      <span class="diet-badge {% if dish.diet_type == 'VEG' %}is-veg{% else %}is-nonveg{% endif %}">
+        {% if dish.diet_type == 'VEG' %}● VEG{% else %}▲ NON-VEG{% endif %}
+      </span>
+      <a href="{{ url_for('dish_detail', slug=dish.slug) }}" class="dish-card-title-link">
+        <h3 class="dish-card-title">{{ dish.name }}</h3>
+      </a>
+      <p class="dish-card-desc">{{ dish.short_description }}</p>
+    </div>
+
+    <div class="dish-card-order">
+      <div class="dish-price-row">
+        <span class="dish-price">{{ dish.formatted_price }}</span>
+        <span class="dish-price-label">Price</span>
+      </div>
+      <button
+        type="button"
+        class="btn-add-card js-add-to-cart"
+        data-dish-id="{{ dish.id }}"
+        data-dish-name="{{ dish.name }}"
+      >
+        +  Add to Cart
+      </button>
+    </div>
+  </div>
+</article>
